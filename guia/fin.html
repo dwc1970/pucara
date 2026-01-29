@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misión Cumplida - Pucará Strike</title>
+    <style>
+        :root {
+            --verde-militar: #4b5320;
+            --verde-claro: #868e5e;
+            --dorado: #d4af37;
+            --texto: #f2f2f2;
+            --fondo: #1a1a1a;
+            --mp-azul: #009ee3;
+        }
+
+        body {
+            background-color: var(--fondo);
+            background-image: radial-gradient(circle, rgba(75, 83, 32, 0.2) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--texto);
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0; padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .card-final {
+            background: #2d2d2d;
+            max-width: 700px;
+            width: 100%;
+            padding: 40px;
+            border: 2px solid var(--verde-claro);
+            box-shadow: 0 0 30px rgba(0,0,0,0.7);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-final::before {
+            content: "CONFIDENCIAL";
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: #c0392b;
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        h1 { color: var(--verde-claro); font-size: 2.5em; margin-bottom: 10px; }
+        .medal { font-size: 4em; margin-bottom: 20px; display: block; }
+        
+        p { line-height: 1.8; font-size: 1.1em; }
+
+        .frases-motivadoras {
+            font-style: italic;
+            color: var(--verde-claro);
+            margin: 30px 0;
+            padding: 20px;
+            border-top: 1px solid #444;
+            border-bottom: 1px solid #444;
+        }
+
+        /* --- SECCIÓN MERCADO PAGO --- */
+        .apoyo-seccion {
+            margin-top: 40px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed var(--dorado);
+            border-radius: 10px;
+        }
+
+        .qr-container {
+            background: white;
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid var(--mp-azul);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .qr-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .mercadopago-button-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .footer-note {
+            font-size: 0.8em;
+            color: #777;
+            margin-top: 40px;
+        }
+
+        .btn-volver {
+            display: inline-block;
+            margin-top: 20px;
+            background: #3e362e;
+            color: #f2f2f2;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            border: 2px solid #868e5e;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-volver:hover {
+            background: #4b5320;
+            box-shadow: 0 0 15px rgba(134, 142, 94, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-final">
+        <span class="medal">🎖️</span>
+        <h1>¡MISIÓN CUMPLIDA!</h1>
+        <p>Has completado con éxito el entrenamiento de <strong>Pucará Strike</strong>.</p>
+        
+        <p>Hoy no solo has copiado código; has desplegado una arquitectura funcional, gestionado recursos y entendido la lógica detrás de un sistema interactivo.</p>
+
+        <div class="frases-motivadoras">
+            "En la programación, como en la aviación, el límite no es el cielo, sino tu imaginación."
+        </div>
+
+        <div class="apoyo-seccion">
+            <h3 style="color: var(--dorado); margin-top: 0;">⛽ RECARGA DE COMBUSTIBLE</h3>
+            <p style="font-size: 0.9em;">Si este tutorial de ayudó, podés colaborar para mantener los motores encendidos.</p>
+            
+            <div class="qr-container">
+                <img src="qr_cobro.png" alt="QR Mercado Pago">
+            </div>
+            
+            <div class="mercadopago-button-container">
+                <script src="https://www.mercadopago.com.ar/integrations/v1/web-payment-checkout.js"
+                    data-preference-id="157144109-c00bdde4-6dec-4be2-b2e9-b131317c7ad6" 
+                    data-source="button">
+                </script>
+            </div>
+            
+            <p style="font-size: 0.75em; margin-top: 15px; color: var(--verde-claro);">Tu apoyo permite seguir desarrollando material académico gratuito.</p>
+        </div>
+
+        <div class="footer-note">
+            © 2026 DWC- San Rafael, Mendoza.
+        </div>
+
+        <div style="margin-top: 30px;">
+            <a href="../index.html" class="btn-volver">← VOLVER AL INICIO</a>
+        </div>
+    </div>
+
+</body>
+</html>

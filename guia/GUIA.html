@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pucará Strike - Academia de Desarrollo</title>
+    <style>
+        :root {
+            --verde-militar: #4b5320;
+            --verde-claro: #868e5e;
+            --tierra: #3e362e;
+            --alerta: #c0392b;
+            --exito: #27ae60;
+            --texto: #f2f2f2;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            background-image: linear-gradient(rgba(75, 83, 32, 0.1) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(75, 83, 32, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            color: var(--texto);
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0; padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--verde-militar);
+            border-bottom: 5px solid var(--tierra);
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .container { max-width: 1000px; margin: 40px auto; padding: 20px; }
+
+        .mision-panel {
+            background: #2d2d2d;
+            border-left: 10px solid var(--verde-claro);
+            padding: 35px;
+            margin-bottom: 45px;
+            box-shadow: 6px 6px 0px var(--verde-militar);
+        }
+
+        .download-zone {
+            text-align: center;
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 10px;
+            border: 3px dashed var(--verde-militar);
+            margin: 20px 0;
+            color: #333;
+        }
+
+        .btn-zip {
+            background: var(--exito);
+            color: white;
+            padding: 20px 35px;
+            text-decoration: none;
+            font-size: 1.3em;
+            font-weight: bold;
+            display: inline-block;
+            border-bottom: 6px solid #1e8449;
+            border-radius: 5px;
+            transition: 0.2s;
+            margin-bottom: 20px;
+        }
+
+        .preview-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .preview-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #ddd;
+            transition: transform 0.3s ease;
+        }
+
+        .preview-item img { max-width: 120px; height: auto; display: block; margin: 0 auto 10px; }
+
+        .code-box {
+            background: #000;
+            border: 1px solid var(--verde-claro);
+            margin: 30px 0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .code-tag { 
+            background: var(--verde-militar); 
+            padding: 10px 20px; 
+            font-weight: bold;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        pre { margin: 0; padding: 20px; color: #00ff00; font-size: 0.9em; overflow-x: auto; tab-size: 4; }
+
+        h2 { color: var(--verde-claro); border-bottom: 2px solid var(--verde-claro); padding-bottom: 10px; }
+
+        .final-action {
+            text-align: center;
+            margin: 60px 0;
+            padding: 40px;
+        }
+
+        .btn-completado {
+            background: var(--exito);
+            color: white;
+            padding: 25px 50px;
+            text-decoration: none;
+            font-size: 1.5em;
+            font-weight: bold;
+            border-radius: 8px;
+            border-bottom: 6px solid #1e8449;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .btn-completado:hover { transform: scale(1.05); background: #2ecc71; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>PUCARÁ STRIKE: ACADEMIA DE INGENIERÍA</h1>
+    <p>[ DESPLIEGUE COMPLETO DE CÓDIGO FUENTE ]</p>
+</header>
+
+<div class="container">
+
+    <div class="mision-panel">
+        <h2>1. Suministros de Combate</h2>
+        <p>Asegúrate de tener estos archivos en tu carpeta raíz junto a los archivos .js y .html.</p>
+        
+        <div class="download-zone">
+            <a href="imagenes_pucara.zip" download class="btn-zip">📦 DESCARGAR PACK DE IMÁGENES (.ZIP)</a>
+            <div class="preview-grid">
+                <div class="preview-item">
+                    <img src="p2.png" alt="Pucara">
+                    <span>pucara.png</span>
+                </div>
+                <div class="preview-item">
+                    <img src="p5.png" alt="Harrier">
+                    <span>Harrier.png</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mision-panel">
+        <h2>2. Planos de Construcción (Archivos Completos)</h2>
+
+        <div class="code-box">
+            <div class="code-tag">ARCHIVO: index.html</div>
+<pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Pucará - Combate Aéreo&lt;/title&gt;
+    &lt;style&gt;
+        body { margin: 0; overflow: hidden; background: #001a33; }
+        canvas { display: block; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;canvas id="gameCanvas"&gt;&lt;/canvas&gt;
+
+    &lt;script src="assets.js"&gt;&lt;/script&gt;
+    &lt;script src="entities.js"&gt;&lt;/script&gt;
+    &lt;script src="main.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+        </div>
+
+        <div class="code-box">
+            <div class="code-tag">ARCHIVO: assets.js</div>
+<pre>
+const assets = {};
+const imgNames = [
+    'pucara', 'Harrier', 'mar1', 'mar2', 'mar5', 'misil', 'misilenemigo',
+    'regularExplosion000', 'regularExplosion001', 'regularExplosion002', 
+    'regularExplosion003', 'regularExplosion004', 'regularExplosion005', 
+    'regularExplosion006', 'regularExplosion007', 'regularExplosion008'
+];
+let loadedCount = 0;
+
+function loadAssets(callback) {
+    imgNames.forEach(name => {
+        assets[name] = new Image();
+        assets[name].src = `${name}.png`; 
+        assets[name].onload = () => {
+            loadedCount++;
+            if (loadedCount === imgNames.length) callback();
+        };
+        assets[name].onerror = () => console.error("Error al cargar:", name);
+    });
+}
+</pre>
+        </div>
+
+        <div class="code-box">
+            <div class="code-tag">ARCHIVO: entities.js</div>
+<pre>
+function createPlayer(canvas) {
+    return {
+        x: canvas.width / 2 - 75,
+        y: canvas.height - 200,
+        w: 150, h: 150,
+        speed: 9,
+        health: 100,
+        maxHealth: 100,
+        lives: 3
+    };
+}
+
+function spawnHarrier(enemies, canvas) {
+    enemies.push({
+        x: Math.random() * (canvas.width - 150),
+        y: -150,
+        w: 120, h: 120,
+        speed: 2 + Math.random() * 3,
+        lastShot: Date.now()
+    });
+}
+
+function spawnIsland(islands, canvas) {
+    const tipos = ['mar1', 'mar5'];
+    const tipo = tipos[Math.floor(Math.random() * tipos.length)];
+    islands.push({ 
+        img: assets[tipo], 
+        x: Math.random() * (canvas.width - 400), 
+        y: -500, w: 500, h: 400 
+    });
+}
+
+function checkCollision(obj1, obj2, margin = 30) {
+    return (obj1.x < obj2.x + obj2.w - margin &&
+            obj1.x + obj1.w > obj2.x + margin &&
+            obj1.y < obj2.y + obj2.h - margin &&
+            obj1.y + obj1.h > obj2.y + margin);
+}
+</pre>
+        </div>
+
+        <div class="code-box">
+            <div class="code-tag">ARCHIVO: main.js</div>
+<pre>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let player = createPlayer(canvas);
+let oceanY = 0, score = 0;
+let islands = [], myMissiles = [], enemyMissiles = [], enemies = [], explosions = [], keys = {};
+
+window.addEventListener('keydown', e => {
+    keys[e.code] = true;
+    if (e.code === 'Space' && player.lives > 0) {
+        myMissiles.push({ x: player.x + 25, y: player.y + 40, w: 20, h: 60, speed: 12 });
+        myMissiles.push({ x: player.x + player.w - 45, y: player.y + 40, w: 20, h: 60, speed: 12 });
+    }
+});
+window.addEventListener('keyup', e => keys[e.code] = false);
+
+function update() {
+    if (player.lives <= 0) return;
+    oceanY = (oceanY + 2) % canvas.height;
+
+    if (keys['ArrowLeft'] && player.x > 0) player.x -= player.speed;
+    if (keys['ArrowRight'] && player.x < canvas.width - player.w) player.x += player.speed;
+    if (keys['ArrowUp'] && player.y > 0) player.y -= player.speed;
+    if (keys['ArrowDown'] && player.y < canvas.height - player.h) player.y += player.speed;
+
+    if (player.health <= 0) { player.lives--; player.health = 100; }
+
+    myMissiles.forEach((m, i) => { m.y -= m.speed; if (m.y < -100) myMissiles.splice(i, 1); });
+    
+    enemies.forEach((en, i) => {
+        en.y += en.speed;
+        if (Date.now() - en.lastShot > 1000) {
+            enemyMissiles.push({ x: en.x + en.w/2 - 10, y: en.y + en.h - 20, w: 22, h: 50, speed: 6 });
+            en.lastShot = Date.now();
+        }
+        if (checkCollision(en, player)) { 
+            player.health -= 40; 
+            explosions.push({x: en.x, y: en.y, frame: 0, lastUpdate: Date.now()}); 
+            enemies.splice(i, 1); 
+        }
+        
+        myMissiles.forEach((m, mi) => {
+            if (checkCollision(m, en, 0)) { 
+                explosions.push({x: en.x, y: en.y, frame: 0, lastUpdate: Date.now()}); 
+                enemies.splice(i, 1); myMissiles.splice(mi, 1); score += 100; 
+            }
+        });
+        if (en.y > canvas.height + 200) enemies.splice(i, 1);
+    });
+
+    enemyMissiles.forEach((em, i) => {
+        em.y += em.speed;
+        if (checkCollision(em, player, 25)) { 
+            player.health -= 20; 
+            enemyMissiles.splice(i, 1); 
+            explosions.push({x: player.x + 40, y: player.y + 40, frame: 0, lastUpdate: Date.now()}); 
+        }
+        if (em.y > canvas.height) enemyMissiles.splice(i, 1);
+    });
+
+    islands.forEach((isla, i) => { isla.y += 2; if (isla.y > canvas.height + 500) islands.splice(i, 1); });
+    
+    explosions.forEach((exp, i) => {
+        if (Date.now() - exp.lastUpdate > 50) {
+            exp.frame++;
+            exp.lastUpdate = Date.now();
+            if(exp.frame > 8) explosions.splice(i, 1);
+        }
+    });
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (assets.mar2 && assets.mar2.complete) {
+        ctx.drawImage(assets.mar2, 0, oceanY, canvas.width, canvas.height);
+        ctx.drawImage(assets.mar2, 0, oceanY - canvas.height, canvas.width, canvas.height);
+    }
+    islands.forEach(isla => ctx.drawImage(isla.img, isla.x, isla.y, isla.w, isla.h));
+
+    [...enemies, player].forEach(e => {
+        if (player.lives <= 0 && e === player) return;
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 15; ctx.shadowOffsetX = 20; ctx.shadowOffsetY = 20;
+        let img = (e === player) ? assets.pucara : assets.Harrier;
+        if (img && img.complete) ctx.drawImage(img, e.x, e.y, e.w, e.h);
+        ctx.restore();
+    });
+
+    myMissiles.forEach(m => ctx.drawImage(assets.misil, m.x, m.y, m.w, m.h));
+    enemyMissiles.forEach(em => ctx.drawImage(assets.misilenemigo, em.x, em.y, em.w, em.h));
+    
+    explosions.forEach(exp => {
+        let nombreImg = `regularExplosion00${exp.frame}`;
+        if (assets[nombreImg] && assets[nombreImg].complete) {
+            ctx.drawImage(assets[nombreImg], exp.x, exp.y, 120, 120);
+        }
+    });
+
+    ctx.fillStyle = "rgba(0,0,0,0.6)"; ctx.fillRect(20, 20, 250, 30);
+    ctx.fillStyle = player.health > 30 ? "#00FF00" : "#FF0000";
+    ctx.fillRect(20, 20, (Math.max(0, player.health) / 100) * 250, 30);
+    ctx.fillStyle = "white"; ctx.font = "bold 16px Arial"; ctx.textAlign = "center";
+    ctx.fillText(`${Math.floor(player.health)}%`, 145, 42);
+    ctx.textAlign = "left"; ctx.fillText(`VIDAS: ${player.lives}`, 20, 75);
+    ctx.textAlign = "right"; ctx.fillText(`PUNTOS: ${score}`, canvas.width - 20, 45);
+
+    if (player.lives <= 0) {
+        ctx.fillStyle = "rgba(0,0,0,0.9)"; ctx.fillRect(0,0, canvas.width, canvas.height);
+        ctx.fillStyle = "red"; ctx.textAlign = "center"; ctx.font = "60px Arial";
+        ctx.fillText("MISIÓN FALLIDA", canvas.width/2, canvas.height/2);
+    }
+}
+
+function animate() { update(); draw(); requestAnimationFrame(animate); }
+
+loadAssets(() => {
+    setInterval(() => spawnIsland(islands, canvas), 5000);
+    setInterval(() => spawnHarrier(enemies, canvas), 1200);
+    animate();
+});
+</pre>
+        </div>
+    </div>
+
+    <div class="final-action">
+        <a href="FIN.HTML" class="btn-completado">✅ MISIÓN COMPLETADA</a>
+    </div>
+
+</div>
+
+</body>
+</html>

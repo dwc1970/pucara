@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pucará Strike - Centro de Operaciones</title>
+    <style>
+        :root {
+            --verde-militar: #4b5320;
+            --verde-claro: #868e5e;
+            --tierra: #3e362e;
+            --alerta: #c0392b;
+            --texto: #f2f2f2;
+        }
+
+        /* --- ESTILOS DEL SPLASH SCREEN (INTRO) --- */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999; 
+            transition: opacity 1.2s ease, visibility 1.2s;
+        }
+
+        #splash-screen img {
+            width: auto;
+            max-width: 90vw; 
+            max-height: 85vh; 
+            filter: drop-shadow(0 0 30px rgba(75, 83, 32, 0.6));
+            animation: pulse 2.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.02); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.9; }
+        }
+
+        .fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        body {
+            background-color: #1a1a1a;
+            background-image: linear-gradient(rgba(75, 83, 32, 0.1) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(75, 83, 32, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--texto);
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 0;
+            line-height: 1.8; 
+            font-size: 22px; /* Tamaño de letra aumentado para mejor lectura */
+        }
+
+        header {
+            background: var(--verde-militar);
+            border-bottom: 4px solid var(--tierra);
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            margin-bottom: 40px;
+        }
+
+        h1 { margin: 0; font-size: 2.5em; text-transform: uppercase; letter-spacing: 3px; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+        .mision-panel {
+            background: #2d2d2d;
+            border-left: 10px solid var(--verde-claro);
+            padding: 45px;
+            margin-bottom: 60px; 
+            box-shadow: 5px 5px 0px var(--verde-militar);
+        }
+
+        p { margin-bottom: 30px; }
+
+        .img-display {
+            text-align: center;
+            background: #f0f0f0; 
+            padding: 30px;
+            border: 4px dashed var(--verde-militar);
+            margin: 40px 0;
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .img-display img {
+            max-height: 280px;
+            mix-blend-mode: multiply; 
+            filter: contrast(110%);
+            display: none; 
+            animation: fadeEffect 1s; 
+        }
+
+        @keyframes fadeEffect {
+            from {opacity: 0.4;} 
+            to {opacity: 1;}
+        }
+
+        /* --- Botones --- */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn-militar {
+            background: var(--alerta);
+            color: white;
+            padding: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9em;
+            text-align: center;
+            flex: 1;
+            max-width: 450px;
+            min-width: 280px;
+            border: 4px solid var(--tierra);
+            border-radius: 5px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-militar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px var(--alerta);
+            background: #e74c3c;
+        }
+
+        h2, h3 { 
+            color: var(--verde-claro); 
+            text-transform: uppercase; 
+            border-bottom: 2px solid var(--verde-claro); 
+            padding-bottom: 15px; 
+            font-size: 1.5em; 
+            margin-top: 40px;
+        }
+
+        .grid-tech { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; margin-top: 30px; }
+        .card { background: #333; padding: 30px; border: 1px solid #444; }
+
+        .guia-box { 
+            background: #3e362e; 
+            padding: 45px; 
+            border: 2px solid var(--verde-claro); 
+            margin: 60px 0; 
+        }
+
+        ul { list-style-type: "➢ "; padding-left: 30px; }
+        li { margin-bottom: 20px; } 
+        
+        .footer-path { text-align: center; margin-top: 80px; padding: 40px; font-style: italic; color: var(--verde-claro); font-size: 1.1em; }
+    </style>
+</head>
+<body>
+
+<div id="splash-screen">
+    <img src="Pucaras.png" alt="Pucará Strike Logo">
+</div>
+
+<header>
+    <h1>PROYECTO: MI PRIMER VIDEOJUEGO "PUCARÁ STRIKE"</h1>
+    <p>[ SECTOR DE INTELIGENCIA Y DESARROLLO ]</p>
+</header>
+
+<div class="container">
+    
+    <div class="mision-panel">
+        <h2>1. ¿Qué es este proyecto?</h2>
+        <p>Este juego es un homenaje al avión <strong>IA-58 Pucará</strong>. Es un juego de naves clásico donde piloteas el avión nacional para defender las islas de los aviones enemigos. Fue creado desde cero para demostrar que no hace falta ser un genio para crear tecnología.</p>
+        
+        <div class="img-display" id="carrusel">
+            <img class="slides" src="p1.png" alt="Unidad 1">
+            <img class="slides" src="p2.png" alt="Unidad 2">
+            <img class="slides" src="p3.png" alt="Unidad 3">
+            <img class="slides" src="p4.png" alt="Unidad 4">
+            <img class="slides" src="p5.png" alt="Unidad 5">
+        </div>
+
+        <div class="btn-group">
+            <a href="JOgo/index.html" class="btn-militar">🛩️ DESPEGAR HACIA EL JUEGO</a>
+            <a href="guia/GUIA.html" class="btn-militar">🧰 INSTRUCCIONES PARA QUE LO PROGRAMES VOS</a>
+        </div>
+    </div>
+
+    <section>
+        <h2>2. ¿Cómo está hecho? (Sin palabras difíciles) </h2>
+        <div class="grid-tech">
+            <div class="card">
+                <h3>1. HTML (La Estructura) </h3>
+                <p>Es como el esqueleto del juego. Es lo que le dice al navegador: "Aquí va a haber un espacio para jugar".</p>
+            </div>
+            <div class="card">
+                <h3>2. CSS (El Estilo) </h3>
+                <p>Es lo que hace que la pantalla se vea bien, con colores y centrada.</p>
+            </div>
+            <div class="card">
+                <h3>3. JavaScript (La Inteligencia) </h3>
+                <p>Este es el motor. Son instrucciones simples que le dicen al avión: "Si el jugador toca la flecha, movete".</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="mision-panel">
+        <h2>3. Características del Juego </h2>
+        <ul>
+            <li><strong>Efecto de Vuelo:</strong> Los aviones tienen sombras en el piso, simulando gran altura sobre el mar.</li>
+            <li><strong>Dificultad Progresiva:</strong> Aparecen muchos enemigos (Harriers) para desafiar tu habilidad.</li>
+            <li><strong>Sistema de Vidas:</strong> Tenés 3 oportunidades para cumplir la misión.</li>
+            <li><strong>Puntaje:</strong> Sumás puntos derribando aviones para competir con amigos.</li>
+        </ul>
+    </section>
+
+    <section class="guia-box">
+        <h2>🛠️ Guía de Instalación: Visual Studio Code </h2>
+        <p><strong>Paso 1:</strong> Descarga en <em>code.visualstudio.com</em>.</p>
+        <p><strong>Paso 2:</strong> Al instalar, aceptá la licencia y marcá "Crear acceso directo en el escritorio".</p>
+        <p><strong>Paso 3:</strong> Configurá el idioma en <em>Extensions</em> buscando "Spanish".</p>
+    </section>
+
+    <div class="mision-panel">
+        <h2>4. Conclusión: El Mito de la Programación </h2>
+        <ul>
+            <li><strong>Divide y Vencerás:</strong> Al dividir el juego en partes chiquitas, el problema desaparece.</li>
+            <li><strong>Es un Lenguaje Humano:</strong> Es una conversación lógica entre el creador y la máquina.</li>
+            <li><strong>El Poder de Crear:</strong> Ver cómo una línea de texto se convierte en un avión volando.</li>
+        </ul>
+    </div>
+
+    <p class="footer-path">
+        "Pucará Strike es la prueba de que el único requisito para entrar al mundo de la tecnología es la curiosidad".
+    </p>
+</div>
+
+<script>
+    // CONTROL DEL SPLASH SCREEN
+    window.addEventListener('load', function() {
+        const splash = document.getElementById('splash-screen');
+        setTimeout(() => {
+            splash.classList.add('fade-out');
+        }, 3000);
+    });
+
+    // CONTROL DEL CARRUSEL
+    let slideIndex = 0;
+    showSlides();
+
+    function showSlides() {
+        let i;
+        let slides = document.getElementsByClassName("slides");
+        for (i = 0; i < slides.length; i++) {
+            slides[i].style.display = "none";  
+        }
+        slideIndex++;
+        if (slideIndex > slides.length) {slideIndex = 1}    
+        slides[slideIndex-1].style.display = "block";  
+        setTimeout(showSlides, 3000); 
+    }
+</script>
+
+</body>
+</html>
